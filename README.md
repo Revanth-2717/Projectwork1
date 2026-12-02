@@ -1,59 +1,137 @@
-## Title of the Project
-Small description about the project like one below
-The integration of a chatbot within a hostel booking system, aimed at streamlining the reservation process for students and improving the overall user experience.
+## Human-Centric Intelligent Email Workflow Framework (HCIEWF)
+An Explainable AI and Human-in-the-Loop architecture for intelligent email processing.
+
+HCIEWF analyses incoming Gmail messages with large language models and presents AI recommendations, with reasons, to the user for approval. No email is sent without the user's explicit approval.
 
 ## About
 <!--Detailed Description about the project-->
-Tailored Chatbot for Hostel Booking System is a project designed to integrate a chatbot that leverages advanced natural language processing techniques to understand and respond to user queries to the hostel booking system. Traditional hostel booking processes are often time-consuming and involve manual searches and extensive communication with hostel staff. This project seeks to overcome these challenges by creating an easy-to-use chatbot interface that assists students in addressing inquiries.
+The Human-Centric Intelligent Email Workflow Framework (HCIEWF) is an Explainable AI (XAI) driven Human-in-the-Loop (HITL) system for intelligent email processing. Email overload makes it hard to find important messages and write good replies, and fully autonomous AI assistants can send wrong or inappropriate replies without the user knowing why. HCIEWF addresses this by separating AI analysis from action. Incoming emails are fetched through the Gmail API, parsed, and analysed by four AI modules (summarization, classification, priority analysis, reply generation). A central Decision Engine combines their results into one Decision Envelope that is saved with a `PENDING` status. The user then reviews the summary, category, priority, reasoning, and suggested reply in a Streamlit dashboard and chooses to approve, reject, or save the draft. Every step is recorded in an audit log and decision timeline.
 
 ## Features
 <!--List the features of the project as shown below-->
-- Implements advance neural network method.
-- A framework based application for deployment purpose.
-- High scalability.
-- Less time complexity.
-- A specific scope of Chatbot response model, using json data format.
+- Secure Gmail access using OAuth 2.0 and the Gmail API.
+- Email summarization, classification, priority analysis, and AI reply generation.
+- Explainable output: reasoning, reply rationale, and AI confidence estimate for every email.
+- Central Decision Engine that produces a single Decision Envelope per email.
+- Human-in-the-Loop approval: approve, reject, save draft, or create a Gmail draft.
+- Validated workflow states: PENDING, DRAFT_SAVED, GMAIL_DRAFT_SAVED, APPROVED, SENT, REJECTED.
+- SQLite database with audit log, decision timeline, and schema migration.
+- Streamlit dashboard with filters by sender, category, status, and risk level.
+- Telegram notifications for newly processed emails.
+- Modular architecture that separates AI inference, workflow, persistence, and user interface.
 
 ## Requirements
 <!--List the requirements of the project as shown below-->
-* Operating System: Requires a 64-bit OS (Windows 10 or Ubuntu) for compatibility with deep learning frameworks.
-* Development Environment: Python 3.6 or later is necessary for coding the sign language detection system.
-* Deep Learning Frameworks: TensorFlow for model training, MediaPipe for hand gesture recognition.
-* Image Processing Libraries: OpenCV is essential for efficient image processing and real-time hand gesture recognition.
-* Version Control: Implementation of Git for collaborative development and effective code management.
-* IDE: Use of VSCode as the Integrated Development Environment for coding, debugging, and version control integration.
-* Additional Dependencies: Includes scikit-learn, TensorFlow (versions 2.4.1), TensorFlow GPU, OpenCV, and Mediapipe for deep learning tasks.
+* Operating System: Windows 10 or Ubuntu (any OS that supports Python 3).
+* Development Environment: Python 3.x for the whole application.
+* AI Platform: OpenRouter API key to access the large language models.
+* Email Service: Gmail API with OAuth 2.0 credentials from Google Cloud Console.
+* Database: SQLite (built into Python).
+* User Interface: Streamlit for the approval dashboard.
+* Notifications: Telegram Bot API (bot token and chat ID).
+* Version Control: Git for code management.
+* IDE: VSCode or any Python editor.
+* Additional Dependencies: install everything listed in `requirements.txt` with `pip install -r requirements.txt`.
 
 ## System Architecture
 <!--Embed the system architecture diagram as shown below-->
+<img width="1024" height="559" alt="system-architecture" src="https://github.com/user-attachments/assets/db7a9125-4805-4e63-8085-c8a43430054e" />
 
-![Screenshot 2023-11-25 133637](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/a60c11f3-0a11-47fb-ac89-755d5f45c995)
+#### Email Processing Pipeline
+<img width="1024" height="559" alt="email-processing-pipeline" src="https://github.com/user-attachments/assets/3aac6913-63b7-40b0-ba71-7fb6eccef462" />
 
+#### Decision Engine and Decision Envelope
+<img width="1024" height="559" alt="decision-engine" src="https://github.com/user-attachments/assets/f3be5b74-5c6e-4ef5-b163-5f6c7ad6b5a6" />
+
+#### Workflow State Machine
+<img width="1024" height="559" alt="workflow-state-machine" src="https://github.com/user-attachments/assets/87e494b5-ee22-48a1-9f01-b0b7122fa963" />
+
+#### Sequence Diagram
+<img width="1024" height="559" alt="sequence-diagram" src="https://github.com/user-attachments/assets/113d6988-3240-4b78-95ee-0b47c2558d20" />
+
+#### Database Schema
+<img width="1024" height="559" alt="database-schema" src="https://github.com/user-attachments/assets/1657472b-113f-496f-85ef-e6e8a321b9e2" />
 
 ## Output
-
 <!--Embed the Output picture at respective places as shown below as shown below-->
-#### Output1 - Name of the output
+#### Output1 - Gmail Login and Email Fetching
+The user signs in with Google (OAuth 2.0). The system fetches unread emails and parses the sender, subject, and body.
+<img width="1200" height="700" alt="output1" src="https://github.com/user-attachments/assets/a570da91-aa0a-46c0-9e09-8a6b75389324" />
 
-![Screenshot 2023-11-25 134037](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/8c2b6b5c-5ed2-4ec4-b18e-5b6625402c16)
+#### Output2 - Decision Envelope for a Processed Email
+Each email is analysed and stored with status `PENDING`. Example of the fields produced (sample values):
 
-#### Output2 - Name of the output
-![Screenshot 2023-11-25 134253](https://github.com/<<yourusername>>/Hand-Gesture-Recognition-System/assets/75235455/5e05c981-05ca-4aaa-aea2-d918dcf25cb7)
+| Field | Example value |
+|---|---|
+| Sender | `professor@example.com` |
+| Subject | Project review schedule |
+| Summary | Asks the student to confirm availability for Review 1 on Friday. |
+| Category | Meeting / Scheduling |
+| Priority | High |
+| AI Confidence Estimate | 0.85 (model self-assessment, not a calibrated probability) |
+| Suggested Tone | Polite and formal |
+| Reasoning | Contains a deadline and a direct request for confirmation. |
+| Draft Reply | Dear Sir, I confirm my availability for Friday... |
+| Workflow Status | PENDING |
+<img width="1200" height="700" alt="output2" src="https://github.com/user-attachments/assets/d3fab391-807e-4fdc-b67b-b6f17fb3fc70" />
 
-Detection Accuracy: 96.7%
-Note: These metrics can be customized based on your actual performance evaluations.
+#### Output3 - Approval Dashboard
+The Streamlit dashboard lists all processed emails with filters for sender, category, workflow status, and risk level. The user can open any email to see the AI summary, priority, reasoning, and suggested reply.
+<img width="1200" height="700" alt="output3" src="https://github.com/user-attachments/assets/67185ff7-f903-41b4-93a3-a9db43c981ca" />
+
+#### Output4 - Reviewing and Editing the AI Reply
+The user can edit the generated reply, then choose Approve, Reject, or Save Draft.
+<img width="1200" height="700" alt="output4" src="https://github.com/user-attachments/assets/0b7c9818-f98b-4713-9a5e-4034300fa263" />
+
+#### Output5 - Telegram Notification
+A Telegram message tells the user that a new email is waiting for review, so they do not need to keep the dashboard open.
+<img width="1200" height="700" alt="output5" src="https://github.com/user-attachments/assets/7f4c702f-8f46-4b4f-8743-a978459690e9" />
+
+#### Output6 - Email Sent / Gmail Draft Saved
+After approval the status changes to `APPROVED` then `SENT`. If the user chooses to save the draft, the reply appears in the Gmail Drafts folder with status `GMAIL_DRAFT_SAVED`.
+<img width="1200" height="700" alt="output6" src="https://github.com/user-attachments/assets/435408ab-65e6-4a3a-8980-5e9b637bb9b1" />
+
+#### Output7 - Audit Log and Decision Timeline
+Every action is recorded in the database, for example (sample):
+<img width="1200" height="700" alt="output7" src="https://github.com/user-attachments/assets/658db31c-6b91-480e-b618-7270d9b0cc3f" />
 
 
-## Results and Impact
-<!--Give the results and impact as shown below-->
-The Sign Language Detection System enhances accessibility for individuals with hearing and speech impairments, providing a valuable tool for inclusive communication. The project's integration of computer vision and deep learning showcases its potential for intuitive and interactive human-computer interaction.
-
-This project serves as a foundation for future developments in assistive technologies and contributes to creating a more inclusive and accessible digital environment.
-
-## Articles published / References
-1. N. S. Gupta, S. K. Rout, S. Barik, R. R. Kalangi, and B. Swampa, “Enhancing Heart Disease Prediction Accuracy Through Hybrid Machine Learning Methods ”, EAI Endorsed Trans IoT, vol. 10, Mar. 2024.
-2. A. A. BIN ZAINUDDIN, “Enhancing IoT Security: A Synergy of Machine Learning, Artificial Intelligence, and Blockchain”, Data Science Insights, vol. 2, no. 1, Feb. 2024.
+| Time | Actor | Event |
+|---|---|---|
+| 10:02 | AI | Decision Envelope created (PENDING) |
+| 10:05 | User | Reply edited |
+| 10:06 | User | Approved |
+| 10:06 | System | Email sent (SENT) |
 
 
+#### WORKFLOW OUTPUT
 
+<img width="1024" height="559" alt="system-architecture" src="https://github.com/user-attachments/assets/db7a9125-4805-4e63-8085-c8a43430054e" />
 
+<img width="1024" height="559" alt="email-processing-pipeline" src="https://github.com/user-attachments/assets/3aac6913-63b7-40b0-ba71-7fb6eccef462" />
+
+<img width="1024" height="559" alt="decision-engine" src="https://github.com/user-attachments/assets/f3be5b74-5c6e-4ef5-b163-5f6c7ad6b5a6" />
+
+<img width="1024" height="559" alt="workflow-state-machine" src="https://github.com/user-attachments/assets/87e494b5-ee22-48a1-9f01-b0b7122fa963" />
+
+<img width="1024" height="559" alt="sequence-diagram" src="https://github.com/user-attachments/assets/113d6988-3240-4b78-95ee-0b47c2558d20" />
+
+<img width="1024" height="559" alt="database-schema" src="https://github.com/user-attachments/assets/1657472b-113f-496f-85ef-e6e8a321b9e2" />
+
+## How to Run
+```bash
+git clone https://github.com/Revanth-2717/Projectwork1.git
+cd Projectwork1
+pip install -r requirements.txt
+# add your Gmail credentials file and a .env file with your API keys
+# run the email processing script, then start the dashboard:
+streamlit run <your dashboard file>.py
+```
+
+## Limitations
+- Depends on external language models, so quality depends on prompts and model availability.
+- Works with Gmail only.
+- Not yet tested on public benchmark email datasets.
+
+## Authors
+Revanth P (212223040143), Department of CSE, Saveetha Engineering College
